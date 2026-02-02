@@ -1,0 +1,2193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pappy → Omowonuola | Val Quest 💘</title>
+  <meta name="theme-color" content="#ff4fd8">
+  <style>
+    :root{
+      --bg0:#0b1020;
+      --bg1:#1a0b2e;
+      --card:#ffffff10;
+      --card2:#ffffff18;
+      --stroke:#ffffff22;
+      --text:#f7f6ff;
+      --muted:#d8d6ffb3;
+      --accent:#ff4fd8;
+      --accent2:#7cf6ff;
+      --good:#63ff9e;
+      --warn:#ffd36b;
+      --bad:#ff6b8b;
+      --shadow: 0 18px 70px rgba(0,0,0,.55);
+      --radius: 22px;
+      --glass: blur(14px) saturate(130%);
+      --tap: 52px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="candy"]{
+      --bg0:#0b0b1d; --bg1:#2a0b2e;
+      --accent:#ff4fd8; --accent2:#7cf6ff;
+      --card:#ffffff12; --card2:#ffffff1b;
+    }
+    [data-theme="sunset"]{
+      --bg0:#0f0c29; --bg1:#302b63;
+      --accent:#ff7a18; --accent2:#af002d;
+      --card:#ffffff12; --card2:#ffffff1c;
+    }
+    [data-theme="galaxy"]{
+      --bg0:#050014; --bg1:#140a3d;
+      --accent:#a855f7; --accent2:#22d3ee;
+      --card:#ffffff10; --card2:#ffffff18;
+    }
+    [data-theme="rose"]{
+      --bg0:#120314; --bg1:#3a0b2a;
+      --accent:#ff3d7f; --accent2:#ffb3c7;
+      --card:#ffffff12; --card2:#ffffff1a;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      overflow-x:hidden;
+      background:
+        radial-gradient(1100px 680px at 12% 8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 58%),
+        radial-gradient(980px 620px at 92% 18%, color-mix(in srgb, var(--accent2) 16%, transparent), transparent 60%),
+        radial-gradient(950px 720px at 50% 102%, rgba(99,255,158,.10), transparent 62%),
+        linear-gradient(160deg, var(--bg0), var(--bg1));
+    }
+
+    .bg-grid{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.30;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(circle at 50% 45%, black 0%, transparent 72%);
+      z-index:0;
+    }
+
+    /* Floating petals/hearts */
+    canvas#floaters{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,.35));
+      opacity:.9;
+    }
+
+    /* Sparkles (subtle) */
+    canvas#sparkles{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+      opacity:.65;
+      mix-blend-mode: screen;
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding: 18px 14px 50px;
+    }
+
+    .shell{
+      width:min(980px, 100%);
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+    }
+
+    /* Topbar */
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      padding: 10px 10px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      border:1px solid var(--stroke);
+      box-shadow: 0 10px 35px rgba(0,0,0,.35);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+    }
+
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.2px; }
+    .brand .logo{
+      width:40px; height:40px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.58), transparent 45%),
+        linear-gradient(135deg, var(--accent), var(--accent2));
+      display:grid; place-items:center;
+      box-shadow: 0 12px 34px rgba(0,0,0,.36);
+      border:1px solid rgba(255,255,255,.25);
+      position:relative; overflow:hidden;
+      isolation:isolate;
+    }
+    .brand .logo:before{
+      content:"";
+      position:absolute; inset:-50%;
+      background: conic-gradient(from 60deg, transparent, rgba(255,255,255,.26), transparent);
+      animation: spin 7s linear infinite;
+      opacity:.6;
+      z-index:-1;
+    }
+    .brand .logo span{ position:relative; font-size:18px; text-shadow: 0 8px 18px rgba(0,0,0,.35); }
+    @keyframes spin{ to{ transform:rotate(360deg); } }
+
+    .theme-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .btnSm{
+      cursor:pointer;
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      color:var(--text);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-weight:850;
+      font-size:13px;
+      transition: transform .15s ease, filter .15s ease, border-color .15s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btnSm:hover{ transform: translateY(-1px); filter:brightness(1.08); }
+    .btnSm[aria-pressed="true"]{
+      border-color: rgba(255,255,255,.42);
+      outline: 2px solid rgba(255,255,255,.18);
+    }
+
+    /* Card */
+    .card{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+      overflow:hidden;
+      position:relative;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(800px 220px at 20% 0%, rgba(255,255,255,.10), transparent 60%),
+        radial-gradient(520px 240px at 92% 18%, rgba(255,255,255,.08), transparent 55%);
+      pointer-events:none;
+    }
+    .main{ padding: 18px; display:grid; gap:14px; }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      gap:10px;
+      text-align:center;
+      padding: 12px 10px 4px;
+    }
+    .tag{
+      display:inline-flex;
+      margin:0 auto;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.10);
+      font-weight:800;
+      font-size:13px;
+      color: var(--muted);
+    }
+    .tag b{ color: var(--text); }
+
+    .title{
+      margin:0;
+      font-size: clamp(28px, 5.4vw, 52px);
+      line-height:1.02;
+      letter-spacing:-.8px;
+      font-weight:1000;
+    }
+    .title .to{
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .subtitle{ margin:0; color: var(--muted); font-size: 14px; line-height:1.55; font-weight:850; }
+
+    .ctaRow{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 2px;
+    }
+    .cta{
+      border:0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight:1000;
+      font-size: 15px;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      min-width: 170px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.38);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .cta:active{ transform: translateY(1px) scale(.99); }
+    .cta-primary{
+      color:#061015;
+      background: linear-gradient(90deg, var(--good), var(--accent2));
+    }
+    .cta-ghost{
+      color: var(--text);
+      background: linear-gradient(90deg, rgba(255,255,255,.16), rgba(0,0,0,.10));
+      border: 1px solid rgba(255,255,255,.20);
+    }
+    .cta:hover{ filter:brightness(1.06); transform: translateY(-1px); }
+
+    /* Questline */
+    .questline{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 8px;
+    }
+    .step{
+      display:flex; align-items:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.10);
+      min-width: min(260px, 92vw);
+      max-width: 340px;
+    }
+    .step .dot{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.20);
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,.08));
+      box-shadow: 0 12px 30px rgba(0,0,0,.30);
+      flex:0 0 auto;
+    }
+    .step .meta{ text-align:left; }
+    .step .meta b{ display:block; font-weight:1000; font-size: 13px; letter-spacing:.1px; }
+    .step .meta small{ color: var(--muted); font-weight:900; }
+    .step.done{
+      border-color: color-mix(in srgb, var(--good) 50%, rgba(255,255,255,.12));
+      box-shadow: 0 14px 44px rgba(99,255,158,.10);
+    }
+    .step.active{
+      border-color: rgba(255,255,255,.40);
+      outline: 2px solid rgba(255,255,255,.14);
+      box-shadow: 0 16px 52px rgba(255,79,216,.10);
+    }
+
+    /* Stats */
+    .stats{
+      display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top: 4px;
+    }
+    .stat{
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.10);
+      min-width: 165px;
+      text-align:left;
+    }
+    .stat .k{
+      display:flex; align-items:center; justify-content:space-between;
+      font-size:12px; color:var(--muted); font-weight:900;
+    }
+    .stat .v{ font-size:16px; font-weight:1000; margin-top:4px; letter-spacing:.2px; }
+
+    /* Stage card */
+    .stageCard{
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.08);
+      display:grid;
+      gap:10px;
+      position:relative;
+      overflow:hidden;
+    }
+    .stageHead{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    }
+    .stageHead b{ font-size:14px; font-weight:1000; }
+    .stageHead small{ color:var(--muted); font-weight:950; }
+
+    .bar{
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      overflow:hidden;
+      position:relative;
+    }
+    .bar > i{
+      display:block; height:100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--good));
+      transition: width .24s ease;
+      box-shadow: 0 10px 30px rgba(255,79,216,.22);
+    }
+
+    .hint{ margin:0; color:var(--muted); font-size: 13px; line-height:1.45; font-weight:850; }
+
+    /* Playfield */
+    .playfield{
+      height: 230px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.16);
+      background:
+        radial-gradient(640px 190px at 50% 0%, rgba(255,255,255,.10), transparent 62%),
+        linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.14));
+      position:relative;
+      overflow:hidden;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .playfield .label{
+      position:absolute; left:12px; top:12px;
+      display:flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.10);
+      font-size: 12px;
+      font-weight:950;
+      color: var(--muted);
+      z-index:2;
+    }
+    .playfield .label b{ color:var(--text); }
+
+    /* Targets */
+    .target{
+      position:absolute;
+      width: var(--tap); height: var(--tap);
+      display:grid; place-items:center;
+      cursor:pointer;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.22);
+      background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.08));
+      box-shadow: 0 12px 35px rgba(0,0,0,.35);
+      transform: translate(-50%,-50%) rotate(var(--r));
+      transition: transform .12s ease, filter .12s ease;
+      z-index:1;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .target:hover{
+      filter:brightness(1.08);
+      transform: translate(-50%,-50%) rotate(var(--r)) scale(1.04);
+    }
+    .target span{ font-size: 22px; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35)); }
+    .target.bubble{
+      width: calc(var(--tap) + 6px);
+      height: calc(var(--tap) + 6px);
+      border-radius: 999px;
+    }
+
+    .pop{
+      position:absolute;
+      pointer-events:none;
+      font-weight:1000;
+      color: var(--text);
+      text-shadow: 0 10px 20px rgba(0,0,0,.45);
+      animation: pop 720ms ease forwards;
+      transform: translate(-50%,-50%);
+      z-index:3;
+    }
+    @keyframes pop{
+      0%{ opacity:0; transform: translate(-50%,-50%) scale(.75); }
+      20%{ opacity:1; transform: translate(-50%,-60%) scale(1.06); }
+      100%{ opacity:0; transform: translate(-50%,-92%) scale(1.02); }
+    }
+
+    /* Locks */
+    .lock{
+      position:absolute; inset:0;
+      display:grid; place-items:center;
+      background: radial-gradient(600px 220px at 50% 30%, rgba(255,255,255,.10), rgba(0,0,0,.30));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index:5;
+      transition: opacity .3s ease;
+    }
+    .lock.hidden{ opacity:0; pointer-events:none; }
+    .lock .lockbox{
+      padding: 14px 16px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.22);
+      width: min(560px, 92%);
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+      text-align:center;
+    }
+    .lock .lockbox h3{ margin:0; font-size: 18px; letter-spacing:-.2px; font-weight:1000; }
+    .lock .lockbox p{ margin:8px 0 0; color: var(--muted); font-size: 13px; line-height:1.45; font-weight:850; }
+
+    /* Memory match */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+      padding: 8px;
+    }
+    .tile{
+      position:relative;
+      height: 72px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.10);
+      overflow:hidden;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 14px 40px rgba(0,0,0,.30);
+      transform: translateZ(0);
+    }
+    .tile .front, .tile .back{
+      position:absolute; inset:0;
+      display:grid; place-items:center;
+      transition: transform .22s ease, opacity .22s ease;
+      backface-visibility:hidden;
+    }
+    .tile .front{
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.18), transparent 52%),
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(0,0,0,.14));
+      font-weight:1000;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .tile .back{
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.22), transparent 52%),
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 45%, transparent), rgba(0,0,0,.14));
+      font-weight:1000;
+      gap:4px;
+      padding: 10px;
+      text-align:center;
+    }
+    .tile .back .emoji{ font-size: 22px; }
+    .tile .back .word{ font-size: 12px; }
+    .tile.flipped .front{ transform: rotateY(180deg); opacity:0; }
+    .tile.flipped .back{ transform: rotateY(0deg); opacity:1; }
+    .tile.matched{
+      border-color: color-mix(in srgb, var(--good) 60%, rgba(255,255,255,.16));
+      box-shadow: 0 14px 50px rgba(99,255,158,.10);
+    }
+
+    /* Scratch card */
+    .scratch-wrap{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.10);
+      overflow:hidden;
+      position:relative;
+      min-height: 270px;
+    }
+    .scratch-inner{
+      padding: 18px;
+      display:grid;
+      gap:12px;
+      text-align:center;
+    }
+    .ribbon{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      justify-content:center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.10);
+      border: 1px solid rgba(255,255,255,.18);
+      color: var(--muted);
+      font-weight:950;
+      font-size:12px;
+      margin: 0 auto;
+    }
+    .question{
+      margin:0;
+      font-size: 22px;
+      line-height:1.2;
+      font-weight:1100;
+      letter-spacing:-.35px;
+      opacity:0;
+      transform: translateY(6px);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .question.revealed{ opacity:1; transform: translateY(0); }
+
+    .btn-row{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 6px;
+      position:relative;
+      min-height: 68px;
+      opacity:0;
+      transform: translateY(8px);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .btn-row.revealed{ opacity:1; transform: translateY(0); }
+
+    .btn{
+      border:0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight:1100;
+      font-size: 15px;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      min-width: 146px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      box-shadow: 0 16px 50px rgba(0,0,0,.35);
+      transition: transform .12s ease, filter .12s ease;
+      position:relative;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+
+    .btn-yes{
+      color:#061015;
+      background: linear-gradient(90deg, var(--good), var(--accent2));
+    }
+    .btn-yes:hover{ filter:brightness(1.05); transform: translateY(-1px); }
+
+    .btn-no{
+      color: var(--text);
+      background: linear-gradient(90deg, rgba(255,255,255,.18), rgba(0,0,0,.10));
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 18px 55px rgba(0,0,0,.45);
+      position:absolute;
+      left: 50%; top: 0;
+      transform: translateX(-50%);
+      min-width: 160px;
+    }
+    .btn-no:hover{ filter:brightness(1.08); }
+
+    .scratch-canvas{
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      z-index:4;
+      touch-action: none;
+    }
+
+    /* Footer */
+    .footer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      padding: 10px 14px 16px;
+      color: var(--muted);
+      font-weight:850;
+      font-size: 12px;
+    }
+    .mini{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.10);
+      color: var(--muted);
+      font-weight:900;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 999;
+      display:none;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.36);
+      color: var(--text);
+      font-weight:1000;
+      box-shadow: 0 20px 80px rgba(0,0,0,.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: min(92vw, 820px);
+      text-align:center;
+    }
+    .toast.show{ display:block; animation: toastIn .22s ease, toastOut .22s ease 2.6s forwards; }
+    @keyframes toastIn{
+      from{ opacity:0; transform: translateX(-50%) translateY(10px) scale(.98); }
+      to{ opacity:1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+    @keyframes toastOut{
+      to{ opacity:0; transform: translateX(-50%) translateY(10px) scale(.98); }
+    }
+
+    /* Mini modal (NO too many times) */
+    .miniModal{
+      position:fixed; inset:0;
+      z-index: 1000;
+      display:none;
+      place-items:center;
+      padding: 18px;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .miniModal.show{ display:grid; }
+    .miniModal .box{
+      width: min(560px, 94vw);
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,.25));
+      box-shadow: 0 22px 90px rgba(0,0,0,.65);
+      overflow:hidden;
+    }
+    .miniModal .head{
+      padding: 14px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .miniModal .head b{ font-weight:1100; }
+    .miniModal .body{
+      padding: 16px;
+      display:grid;
+      gap:10px;
+      text-align:center;
+    }
+    .miniModal .big{
+      margin:0;
+      font-size: 18px;
+      font-weight:1100;
+      letter-spacing:-.2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--good));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .miniModal p{ margin:0; color:var(--muted); font-weight:900; line-height:1.45; }
+    .miniModal .ok{
+      margin-top: 8px;
+      justify-self:center;
+      border:0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight:1100;
+      cursor:pointer;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color:#061015;
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+    .x{
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight:1100;
+      transition: filter .15s ease, transform .15s ease;
+    }
+    .x:hover{ filter:brightness(1.1); transform: translateY(-1px); }
+
+    /* Main modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      padding: 18px;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index:1100;
+    }
+    .modal.show{ display:grid; }
+
+    .modal .box{
+      width: min(860px, 96vw);
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,.25));
+      box-shadow: 0 20px 80px rgba(0,0,0,.6);
+      overflow:hidden;
+      position:relative;
+    }
+    .modal .head{
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .modal .head h2{
+      margin:0;
+      font-size: 16px;
+      letter-spacing:-.2px;
+      font-weight:1100;
+      display:flex; align-items:center; gap:10px;
+    }
+    .modal .body{ padding: 16px; display:grid; gap:12px; }
+    .celebrate{ display:grid; gap:10px; text-align:center; padding: 6px 0 10px; }
+    .celebrate .big{
+      font-size: clamp(26px, 6vw, 46px);
+      font-weight:1200;
+      letter-spacing:-.8px;
+      margin:0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--good));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .celebrate p{ margin:0; color: var(--muted); font-weight:900; line-height:1.45; }
+
+    .video{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.22);
+      aspect-ratio: 16/9;
+      position:relative;
+    }
+    .video video{
+      width:100%; height:100%;
+      display:block;
+      background: radial-gradient(800px 260px at 50% 0%, rgba(255,255,255,.10), rgba(0,0,0,.35));
+    }
+    .video .note{
+      position:absolute; left:10px; bottom:10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.32);
+      color: var(--muted);
+      font-weight:900;
+      font-size: 12px;
+    }
+
+    /* Confetti canvas */
+    #confetti{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:1090;
+      display:none;
+    }
+    #confetti.show{ display:block; }
+
+    @media (min-width: 860px){
+      .shell{ gap:16px; }
+      .main{ padding: 22px; }
+      .playfield{ height: 250px; }
+      .stat{ min-width: 190px; }
+      .tile{ height: 86px; }
+    }
+    @media (max-width: 520px){
+      .step{ min-width: 92vw; }
+      .grid{ grid-template-columns: repeat(4, 1fr); }
+      .tile{ height: 68px; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior:auto !important; }
+      canvas#floaters, canvas#sparkles{ display:none !important; }
+    }
+  </style>
+</head>
+
+<body data-theme="rose">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="floaters" aria-hidden="true"></canvas>
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- “No too many times” popup -->
+  <div class="miniModal" id="noPopup" role="dialog" aria-modal="true" aria-label="No popup">
+    <div class="box">
+      <div class="head">
+        <b>⚠️ Baby girl…</b>
+        <button class="x" id="noPopupClose" aria-label="Close">Close ✕</button>
+      </div>
+      <div class="body">
+        <p class="big">The “NO” button is trying too hard 😭</p>
+        <p>Omowonuola, abeg… help me. Click <b>YES</b> so we can enjoy the video ✨</p>
+        <button class="ok" id="noPopupOk">Okay 😭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="shell">
+      <div class="topbar">
+        <div class="pill brand" aria-label="Val Quest">
+          <div class="logo" aria-hidden="true"><span>💘</span></div>
+          <div>
+            <div style="font-size:13px; font-weight:1100; line-height:1.1;">PAPPY'S VAL QUEST</div>
+            <div style="font-size:12px; color:var(--muted); font-weight:900;">A tiny game… made for <span id="toNameTop">Omowonuola</span></div>
+          </div>
+        </div>
+
+        <div class="pill theme-row" role="group" aria-label="Controls">
+          <button class="btnSm" data-theme="rose" aria-pressed="true">Rose</button>
+          <button class="btnSm" data-theme="candy" aria-pressed="false">Candy</button>
+          <button class="btnSm" data-theme="sunset" aria-pressed="false">Sunset</button>
+          <button class="btnSm" data-theme="galaxy" aria-pressed="false">Galaxy</button>
+          <button class="btnSm" id="shareBtn">Share 🔗</button>
+          <button class="btnSm" id="resetBtn" title="Restart progress">Reset ♻️</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="main">
+          <div class="hero">
+            <div class="tag">💌 From <b id="fromNameTag">Pappy</b> to <b class="to" id="toName">Omowonuola</b> • 🎮 5 stages • 🏆 Reward: <b>the cutest YES</b></div>
+
+            <h1 class="title">
+              Hey <span class="to" id="toNameHero">Omowonuola</span>…
+            </h1>
+
+            <p class="subtitle">
+              I didn’t just ask… I <b>built</b> a whole mini-game to ask. 😌💗<br/>
+              Play it like a princess. I’m begging. (Respectfully.)
+            </p>
+
+            <div class="ctaRow">
+              <button class="cta cta-primary" id="startBtn">Start the quest 🚀</button>
+              <button class="cta cta-ghost" id="loveNoteBtn">Open a love note 💌</button>
+            </div>
+
+            <div class="questline" aria-label="Questline">
+              <div class="step active" id="step1"><div class="dot">💗</div><div class="meta"><b>Stage 1</b><small>Catch hearts</small></div></div>
+              <div class="step" id="step2"><div class="dot">🫧</div><div class="meta"><b>Stage 2</b><small>Pop compliments</small></div></div>
+              <div class="step" id="step3"><div class="dot">🧠</div><div class="meta"><b>Stage 3</b><small>Memory match</small></div></div>
+              <div class="step" id="step4"><div class="dot">🏹</div><div class="meta"><b>Stage 4</b><small>Catch arrows</small></div></div>
+              <div class="step" id="step5"><div class="dot">✨</div><div class="meta"><b>Stage 5</b><small>Scratch & decide</small></div></div>
+            </div>
+
+            <div class="stats" aria-label="Stats">
+              <div class="stat">
+                <div class="k"><span>Player</span><span>🧑‍💻</span></div>
+                <div class="v" id="fromName">Pappy</div>
+              </div>
+              <div class="stat">
+                <div class="k"><span>Stage</span><span>🧩</span></div>
+                <div class="v" id="stageLabel">1 / 5</div>
+              </div>
+              <div class="stat">
+                <div class="k"><span>Love XP</span><span>⚡</span></div>
+                <div class="v" id="xpLabel">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 1 -->
+          <div class="stageCard" id="stage1">
+            <div class="stageHead">
+              <div>
+                <b>Stage 1: Heart Rush</b><br/>
+                <small>Tap hearts to fill the Love Meter</small>
+              </div>
+              <small><span id="s1Caught">0</span>/<span id="s1Target">8</span></small>
+            </div>
+            <div class="bar" aria-hidden="true"><i id="s1Bar"></i></div>
+            <div class="playfield" id="heartsField" aria-label="Hearts playfield">
+              <div class="label">💗 Tap hearts: <b>+1</b> • Combo = extra XP</div>
+            </div>
+            <p class="hint">Omowonuola, if you catch 8 hearts… you unlock my compliments. 🥹</p>
+          </div>
+
+          <!-- STAGE 2 -->
+          <div class="stageCard" id="stage2">
+            <div class="lock" id="lock2">
+              <div class="lockbox">
+                <h3>🔒 Stage 2 locked</h3>
+                <p>Finish Stage 1 first. Then pop the compliment bubbles I made for you 🫧💗</p>
+              </div>
+            </div>
+
+            <div class="stageHead">
+              <div>
+                <b>Stage 2: Compliment Pop</b><br/>
+                <small>Tap bubbles to reveal compliments</small>
+              </div>
+              <small><span id="s2Pops">0</span>/<span id="s2Target">10</span></small>
+            </div>
+            <div class="bar" aria-hidden="true"><i id="s2Bar"></i></div>
+
+            <div class="playfield" id="bubblesField" aria-label="Bubbles playfield">
+              <div class="label">🫧 Pop bubbles: <b>+1</b> • Each one is true 😌</div>
+            </div>
+            <p class="hint">Don’t rush… read the compliments. I wrote them with feelings 😭💘</p>
+          </div>
+
+          <!-- STAGE 3 -->
+          <div class="stageCard" id="stage3">
+            <div class="lock" id="lock3">
+              <div class="lockbox">
+                <h3>🔒 Stage 3 locked</h3>
+                <p>Finish Stage 2. Then match the love cards (it’s cute, I swear) 🧠💞</p>
+              </div>
+            </div>
+
+            <div class="stageHead">
+              <div>
+                <b>Stage 3: Memory Match</b><br/>
+                <small>Flip and match pairs to unlock the next stage</small>
+              </div>
+              <small><span id="s3Matches">0</span>/<span id="s3Target">4</span></small>
+            </div>
+            <div class="bar" aria-hidden="true"><i id="s3Bar"></i></div>
+
+            <div class="playfield" aria-label="Memory match board" style="height:auto; padding:10px;">
+              <div class="label">🧠 Match pairs: <b>+2 XP</b> • No stress 😌</div>
+              <div class="grid" id="memoryGrid"></div>
+            </div>
+            <p class="hint">If you match all 4 pairs… I unlock Cupid arrows. 🏹</p>
+          </div>
+
+          <!-- STAGE 4 -->
+          <div class="stageCard" id="stage4">
+            <div class="lock" id="lock4">
+              <div class="lockbox">
+                <h3>🔒 Stage 4 locked</h3>
+                <p>Finish Stage 3. Then catch Cupid arrows before they escape 🏹✨</p>
+              </div>
+            </div>
+
+            <div class="stageHead">
+              <div>
+                <b>Stage 4: Cupid Dash</b><br/>
+                <small>Tap the arrows before they fly away</small>
+              </div>
+              <small><span id="s4Caught">0</span>/<span id="s4Target">7</span></small>
+            </div>
+            <div class="bar" aria-hidden="true"><i id="s4Bar"></i></div>
+
+            <div class="playfield" id="arrowsField" aria-label="Arrows playfield">
+              <div class="label">🏹 Tap arrows: <b>+1</b> • Don’t blink 😭</div>
+            </div>
+            <p class="hint">Once you catch 7 arrows… the final scratch question unlocks. 🥺</p>
+          </div>
+
+          <!-- STAGE 5: Scratch -->
+          <div class="scratch-wrap" id="scratchWrap" aria-label="Scratch to reveal question">
+            <div class="lock" id="lock5">
+              <div class="lockbox">
+                <h3>🔒 Final Stage locked</h3>
+                <p>Complete Stages 1–4 to unlock the scratch question. 😌💘</p>
+              </div>
+            </div>
+
+            <div class="scratch-inner">
+              <div class="ribbon">✨ Stage 5: Scratch to reveal my question ✨</div>
+              <p class="hint" style="margin-top:-2px">Scratch the shiny layer like you mean it 😄</p>
+
+              <p class="question" id="question">Omowonuola… will you be my Valentine? 💘</p>
+
+              <div class="btn-row" id="btnRow">
+                <button class="btn btn-yes" id="yesBtn">YES ✅</button>
+                <button class="btn btn-no" id="noBtn">NO 🙃</button>
+              </div>
+            </div>
+
+            <canvas class="scratch-canvas" id="scratchCanvas" aria-hidden="true"></canvas>
+          </div>
+
+        </div>
+
+        <div class="footer">
+          <div class="mini">
+            <span class="chip">Tip: If motion is too much, turn on “Reduce motion” in your phone settings 💗</span>
+            <span class="chip">Progress auto-saves ✅</span>
+          </div>
+          <div class="mini">
+            <span class="chip">Made with 💘 by <b id="fromName2">Pappy</b></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- YES modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Celebration modal">
+    <div class="box">
+      <div class="head">
+        <h2>🎉 YES UNLOCKED</h2>
+        <button class="x" id="closeModal" aria-label="Close">Close ✕</button>
+      </div>
+      <div class="body">
+        <div class="celebrate">
+          <p class="big" id="winTitle">OMOWONUOLA SAID YES!!! 💃🕺💘</p>
+          <p>Press play if autoplay is blocked. And abeg… enjoy the vibe 😭✨</p>
+        </div>
+
+        <div class="video">
+          <video id="valVideo" controls playsinline preload="metadata">
+            <source id="valSource" src="val.mp4.mp4" type="video/mp4">
+            Your browser can’t play this video.
+          </video>
+          <div class="note">If you can’t hear sound, tap unmute 🔊</div>
+        </div>
+
+        <p class="hint" style="text-align:center">
+          📹 <span style="font-family:var(--mono); font-weight:1000;">val.mp4</span> must be in the <b>same folder</b> as this HTML file.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================
+       CONFIG (edit only here)
+       ========================= */
+    const CONFIG = {
+      fromName: "Pappy",
+      toName: "Omowonuola",
+      videoSrc: "val.mp4",
+
+      // Stage targets
+      s1Target: 8,
+      s2Target: 10,
+      s3Target: 4,  // pairs
+      s4Target: 7,
+
+      // Scratch
+      scratchRevealThreshold: 0.46,
+      scratchBrushRadius: 26,
+
+      // NO button behavior
+      noRunawayDistance: 120,
+      noPopupAt: 6,
+
+      // Save key
+      saveKey: "valquest_v2_progress"
+    };
+
+    const COMPLIMENTS = [
+      "Your smile is illegal 😭✨",
+      "You’re soft + stunning 🫶",
+      "You glow differently 🌟",
+      "You’re my favorite notification 🔔",
+      "You make my brain go 🫠",
+      "You’re the calm in my chaos 😌",
+      "You’re cute AND classy 😮‍💨",
+      "You’re the reason romance exists 💝",
+      "You’re 10/10, no debate ✅",
+      "You’re my happy place 🏡",
+      "You’re dangerously adorable 💗",
+      "I like you… a lot. Like a lot a lot 🥹"
+    ];
+
+    /* =========================
+       Helpers
+       ========================= */
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+    const rand = (a,b) => a + Math.random()*(b-a);
+    const now = () => performance.now();
+
+    function showToast(msg){
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.remove("show");
+      void t.offsetWidth;
+      t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"), 3000);
+    }
+
+    function vibrate(ms=20){
+      try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){}
+    }
+
+    /* =========================
+       Tiny click sound (optional)
+       ========================= */
+    let audioCtx = null;
+    function beep(freq=620, dur=0.045){
+      try{
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "sine";
+        o.frequency.value = freq;
+        g.gain.value = 0.06;
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch(e){}
+    }
+
+    /* =========================
+       Names
+       ========================= */
+    const fromNameEls = [$("#fromName"), $("#fromName2"), $("#fromNameTag")].filter(Boolean);
+    fromNameEls.forEach(el => el.textContent = CONFIG.fromName);
+    $("#toName").textContent = CONFIG.toName;
+    $("#toNameHero").textContent = CONFIG.toName;
+    $("#toNameTop").textContent = CONFIG.toName;
+
+    /* =========================
+       Theme switcher
+       ========================= */
+    const themeButtons = $$(".btnSm[data-theme]");
+    const savedTheme = localStorage.getItem("val_theme_v2") || document.body.getAttribute("data-theme");
+    if(savedTheme){
+      document.body.setAttribute("data-theme", savedTheme);
+      themeButtons.forEach(b => b.setAttribute("aria-pressed", b.dataset.theme === savedTheme ? "true":"false"));
+    }
+    themeButtons.forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const theme = btn.dataset.theme;
+        document.body.setAttribute("data-theme", theme);
+        localStorage.setItem("val_theme_v2", theme);
+        themeButtons.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true":"false"));
+        btn.animate([{transform:"translateY(-1px)"},{transform:"translateY(0)"}], {duration:180, easing:"ease-out"});
+        beep(740, 0.03);
+      });
+    });
+
+    /* =========================
+       Share + reset
+       ========================= */
+    $("#shareBtn").addEventListener("click", async ()=>{
+      const url = location.href;
+      try{
+        if(navigator.share){
+          await navigator.share({ title: document.title, text: "Open this mini love game 💘", url });
+          showToast("Shared ✅");
+        } else {
+          await navigator.clipboard.writeText(url);
+          showToast("Link copied ✅");
+        }
+      } catch(e){
+        try{ await navigator.clipboard.writeText(url); showToast("Link copied ✅"); } catch(_) { showToast("Copy failed 😭"); }
+      }
+      beep(700,0.03);
+    });
+
+    $("#resetBtn").addEventListener("click", ()=>{
+      localStorage.removeItem(CONFIG.saveKey);
+      location.reload();
+    });
+
+    /* =========================
+       Hero CTAs
+       ========================= */
+    $("#startBtn").addEventListener("click", ()=>{
+      $("#stage1").scrollIntoView({behavior:"smooth", block:"start"});
+      showToast("Okay princess… stage 1 loading 💗");
+      beep(660, 0.03); vibrate(20);
+    });
+
+    $("#loveNoteBtn").addEventListener("click", ()=>{
+      const note = `Omowonuola…\n\nI’m not perfect, but I’m very sure about one thing:\nI like you.\n\nSo I built this small game just to say it properly.\n\n— ${CONFIG.fromName} 💘`;
+      try{
+        navigator.clipboard.writeText(note);
+        showToast("Love note copied 💌 (paste it anywhere)");
+      }catch(e){
+        showToast("Love note ready 💌 (copy manually if needed)");
+        alert(note);
+      }
+      beep(620,0.04);
+    });
+
+    /* =========================
+       State + progress
+       ========================= */
+    const state = {
+      stage: 1,
+      xp: 0,
+      s1Caught: 0,
+      s2Pops: 0,
+      s3Matches: 0,
+      s4Caught: 0,
+      scratchRevealed: false,
+      yesDone: false
+    };
+
+    function save(){
+      try{ localStorage.setItem(CONFIG.saveKey, JSON.stringify(state)); }catch(e){}
+    }
+    function load(){
+      try{
+        const raw = localStorage.getItem(CONFIG.saveKey);
+        if(!raw) return;
+        const s = JSON.parse(raw);
+        Object.assign(state, s || {});
+      } catch(e){}
+    }
+
+    const stageLabel = $("#stageLabel");
+    const xpLabel = $("#xpLabel");
+    function setStage(n){
+      state.stage = n;
+      stageLabel.textContent = `${state.stage} / 5`;
+      updateSteps();
+      save();
+    }
+    function addXP(n){
+      state.xp += n;
+      xpLabel.textContent = String(state.xp);
+      save();
+    }
+
+    function updateSteps(){
+      const map = [
+        {id:"#step1", n:1},
+        {id:"#step2", n:2},
+        {id:"#step3", n:3},
+        {id:"#step4", n:4},
+        {id:"#step5", n:5}
+      ];
+      map.forEach(m=>{
+        const el = $(m.id);
+        el.classList.toggle("active", state.stage === m.n);
+        el.classList.toggle("done", state.stage > m.n || (m.n===5 && state.scratchRevealed));
+      });
+    }
+
+    /* =========================
+       Background sparkles
+       ========================= */
+    (function sparkles(){
+      const canvas = $("#sparkles");
+      const ctx = canvas.getContext("2d");
+      let w=0,h=0, dpr=1;
+      const stars = Array.from({length: 85}, ()=>({
+        x: Math.random(), y: Math.random(),
+        r: rand(0.6, 1.7),
+        a: rand(0.10, 0.55),
+        tw: rand(900, 2400),
+        phase: rand(0, 9999)
+      }));
+      function resize(){
+        dpr = window.devicePixelRatio || 1;
+        w = canvas.width = Math.floor(window.innerWidth * dpr);
+        h = canvas.height = Math.floor(window.innerHeight * dpr);
+      }
+      window.addEventListener("resize", resize, {passive:true});
+      resize();
+
+      function draw(t){
+        ctx.clearRect(0,0,w,h);
+        for(const s of stars){
+          const px = s.x*w, py=s.y*h;
+          const tw = 0.45 + 0.55*Math.sin((t+s.phase)/s.tw * Math.PI*2);
+          ctx.globalAlpha = s.a * tw;
+          ctx.beginPath();
+          ctx.arc(px, py, s.r*dpr, 0, Math.PI*2);
+          ctx.fillStyle = "white";
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    /* =========================
+       Floaters (petals/hearts)
+       ========================= */
+    (function floaters(){
+      const canvas = $("#floaters");
+      const ctx = canvas.getContext("2d");
+      let w=0,h=0, dpr=1;
+
+      const items = Array.from({length: 42}, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        s: rand(10, 18),
+        vx: rand(-0.03, 0.03),
+        vy: rand(0.04, 0.10),
+        r: rand(-0.8, 0.8),
+        rr: rand(-0.02, 0.02),
+        kind: Math.random() < 0.55 ? "heart" : "petal",
+        a: rand(0.18, 0.55)
+      }));
+
+      function resize(){
+        dpr = window.devicePixelRatio || 1;
+        w = canvas.width = Math.floor(window.innerWidth * dpr);
+        h = canvas.height = Math.floor(window.innerHeight * dpr);
+      }
+      window.addEventListener("resize", resize, {passive:true});
+      resize();
+
+      function drawHeart(x,y,size,rot){
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(rot);
+        ctx.scale(size/18, size/18);
+        ctx.beginPath();
+        ctx.moveTo(0, 3);
+        ctx.bezierCurveTo(0, -3, -8, -3, -8, 3);
+        ctx.bezierCurveTo(-8, 8, 0, 11, 0, 16);
+        ctx.bezierCurveTo(0, 11, 8, 8, 8, 3);
+        ctx.bezierCurveTo(8, -3, 0, -3, 0, 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      function drawPetal(x,y,size,rot){
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        ctx.ellipse(0,0, size*0.38, size*0.70, 0, 0, Math.PI*2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function loop(){
+        ctx.clearRect(0,0,w,h);
+        for(const it of items){
+          it.x += it.vx;
+          it.y += it.vy;
+          it.r += it.rr;
+
+          if(it.y > 1.2) { it.y = -0.2; it.x = Math.random(); }
+          if(it.x < -0.2) it.x = 1.2;
+          if(it.x > 1.2) it.x = -0.2;
+
+          const px = it.x*w;
+          const py = it.y*h;
+
+          const g = ctx.createLinearGradient(px-it.s*0.8, py-it.s*0.8, px+it.s, py+it.s);
+          g.addColorStop(0, `rgba(255,255,255,${it.a*0.55})`);
+          g.addColorStop(0.45, `rgba(255,79,216,${it.a})`);
+          g.addColorStop(1, `rgba(124,246,255,${it.a*0.55})`);
+
+          ctx.fillStyle = g;
+          ctx.globalAlpha = 1;
+
+          if(it.kind === "heart") drawHeart(px, py, it.s*dpr, it.r);
+          else drawPetal(px, py, it.s*dpr, it.r);
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    /* =========================
+       Confetti
+       ========================= */
+    const confetti = $("#confetti");
+    const cctx = confetti.getContext("2d");
+    let confW=0, confH=0, confDpr=1;
+    function resizeConfetti(){
+      confDpr = window.devicePixelRatio || 1;
+      confW = confetti.width  = Math.floor(window.innerWidth * confDpr);
+      confH = confetti.height = Math.floor(window.innerHeight * confDpr);
+    }
+    window.addEventListener("resize", resizeConfetti, {passive:true});
+    resizeConfetti();
+
+    function launchConfetti(durationMs=2800){
+      confetti.classList.add("show");
+      const pieces = Array.from({length: 260}, () => ({
+        x: rand(0, confW),
+        y: rand(-confH*0.18, -20),
+        vx: rand(-1.2, 1.2) * confDpr,
+        vy: rand(2.2, 6.4) * confDpr,
+        r: rand(2.2, 5.8) * confDpr,
+        rot: rand(0, Math.PI*2),
+        vr: rand(-0.12, 0.12),
+        hue: rand(0, 360)
+      }));
+      const start = now();
+      function frame(t){
+        const elapsed = t - start;
+        cctx.clearRect(0,0,confW,confH);
+        for(const p of pieces){
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          p.vy += 0.018 * confDpr;
+
+          if(p.x < -30) p.x = confW + 30;
+          if(p.x > confW + 30) p.x = -30;
+
+          cctx.save();
+          cctx.translate(p.x, p.y);
+          cctx.rotate(p.rot);
+          cctx.globalAlpha = 0.92;
+          cctx.fillStyle = `hsl(${p.hue} 95% 65%)`;
+          cctx.fillRect(-p.r, -p.r*0.6, p.r*2.2, p.r*1.2);
+          cctx.restore();
+        }
+        if(elapsed < durationMs){
+          requestAnimationFrame(frame);
+        } else {
+          confetti.classList.remove("show");
+          cctx.clearRect(0,0,confW,confH);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* =========================
+       Restore state
+       ========================= */
+    load();
+    xpLabel.textContent = String(state.xp);
+
+    /* =========================
+       Stage Locks
+       ========================= */
+    const lock2 = $("#lock2");
+    const lock3 = $("#lock3");
+    const lock4 = $("#lock4");
+    const lock5 = $("#lock5");
+
+    function unlock(lockEl){
+      lockEl.classList.add("hidden");
+    }
+
+    function scrollTo(el){
+      try{ el.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+    }
+
+    function onStageComplete(nextStage, toast, scrollEl){
+      setStage(nextStage);
+      showToast(toast);
+      beep(820, 0.05);
+      vibrate(30);
+      setTimeout(()=>scrollTo(scrollEl), 220);
+    }
+
+    /* =========================
+       Stage 1: Heart Rush
+       ========================= */
+    const heartsField = $("#heartsField");
+    $("#s1Target").textContent = CONFIG.s1Target;
+
+    const s1CaughtEl = $("#s1Caught");
+    const s1Bar = $("#s1Bar");
+
+    function updateS1(){
+      s1CaughtEl.textContent = state.s1Caught;
+      const pct = clamp(state.s1Caught / CONFIG.s1Target, 0, 1);
+      s1Bar.style.width = (pct*100).toFixed(0) + "%";
+      if(pct >= 1 && state.stage < 2){
+        unlock(lock2);
+        onStageComplete(2, "Stage 2 unlocked! Pop the compliments 🫧💘", $("#stage2"));
+        // clear targets
+        heartsField.querySelectorAll(".target").forEach(n=>n.remove());
+      }
+      save();
+    }
+
+    function popText(root, text, x, y){
+      const p = document.createElement("div");
+      p.className = "pop";
+      p.textContent = text;
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      root.appendChild(p);
+      setTimeout(()=>p.remove(), 750);
+    }
+
+    function spawnHeart(){
+      if(state.stage !== 1 || document.hidden) return;
+      if(heartsField.querySelectorAll(".target").length >= 7) return;
+
+      const el = document.createElement("div");
+      el.className = "target";
+      const emojis = ["💗","💖","💘","💝","💞","💓"];
+      el.innerHTML = `<span>${emojis[Math.floor(Math.random()*emojis.length)]}</span>`;
+
+      const pf = heartsField.getBoundingClientRect();
+      const startX = rand(30, pf.width-30);
+      const startY = pf.height + 30;
+      const drift = rand(-70, 70);
+      const speed = rand(58, 96);
+      const rot = rand(-18, 18) + "deg";
+      el.style.setProperty("--r", rot);
+
+      let x = startX, y = startY;
+      const born = now();
+      const life = rand(2500, 4200);
+
+      function place(){ el.style.left = x + "px"; el.style.top  = y + "px"; }
+      place();
+
+      function tick(t){
+        const dt = (t - born) / 1000;
+        y = startY - dt*speed*3;
+        x = startX + drift*Math.sin(dt*1.25);
+        place();
+        if(dt*1000 > life || y < -40){
+          el.remove();
+          return;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      function onCatch(ev){
+        ev.preventDefault();
+        if(state.stage !== 1) return;
+        if(state.s1Caught >= CONFIG.s1Target) return;
+
+        state.s1Caught = Math.min(CONFIG.s1Target, state.s1Caught + 1);
+        addXP(1);
+
+        const pf2 = heartsField.getBoundingClientRect();
+        const cx = (ev.clientX ?? (ev.touches?.[0]?.clientX ?? pf2.left + x));
+        const cy = (ev.clientY ?? (ev.touches?.[0]?.clientY ?? pf2.top + y));
+        popText(heartsField, "+1 💗", cx - pf2.left, cy - pf2.top);
+
+        el.animate(
+          [{transform:`translate(-50%,-50%) rotate(${rot}) scale(1)`},{transform:`translate(-50%,-50%) rotate(${rot}) scale(1.22)`},{transform:`translate(-50%,-50%) rotate(${rot}) scale(.2)`, opacity:0}],
+          {duration: 240, easing:"ease-out"}
+        );
+        beep(660, 0.03);
+        vibrate(12);
+        setTimeout(()=> el.remove(), 160);
+        updateS1();
+      }
+
+      el.addEventListener("pointerdown", onCatch, {passive:false});
+      heartsField.appendChild(el);
+    }
+
+    setInterval(spawnHeart, 430);
+    updateS1();
+
+    /* =========================
+       Stage 2: Compliment Pop
+       ========================= */
+    const bubblesField = $("#bubblesField");
+    $("#s2Target").textContent = CONFIG.s2Target;
+    const s2PopsEl = $("#s2Pops");
+    const s2Bar = $("#s2Bar");
+
+    let complimentIndex = 0;
+    function nextCompliment(){
+      const c = COMPLIMENTS[complimentIndex % COMPLIMENTS.length];
+      complimentIndex++;
+      return c;
+    }
+
+    function updateS2(){
+      s2PopsEl.textContent = state.s2Pops;
+      const pct = clamp(state.s2Pops / CONFIG.s2Target, 0, 1);
+      s2Bar.style.width = (pct*100).toFixed(0) + "%";
+      if(pct >= 1 && state.stage < 3){
+        unlock(lock3);
+        onStageComplete(3, "Stage 3 unlocked! Memory match time 🧠💞", $("#stage3"));
+        bubblesField.querySelectorAll(".target").forEach(n=>n.remove());
+      }
+      save();
+    }
+
+    function spawnBubble(){
+      if(state.stage < 2 || document.hidden) return;
+      if(state.stage > 2) return;
+      if(bubblesField.querySelectorAll(".target").length >= 9) return;
+
+      const el = document.createElement("div");
+      el.className = "target bubble";
+      el.innerHTML = `<span>🫧</span>`;
+      el.dataset.text = nextCompliment();
+
+      const pf = bubblesField.getBoundingClientRect();
+      const startX = rand(40, pf.width-40);
+      const startY = pf.height + 40;
+      const drift = rand(-60, 60);
+      const speed = rand(40, 70);
+      const rot = rand(-10, 10) + "deg";
+      el.style.setProperty("--r", rot);
+
+      let x = startX, y = startY;
+      const born = now();
+      const life = rand(5200, 8200);
+
+      function place(){ el.style.left = x + "px"; el.style.top  = y + "px"; }
+      place();
+
+      function tick(t){
+        const dt = (t - born) / 1000;
+        y = startY - dt*speed*2.4;
+        x = startX + drift*Math.sin(dt*0.95);
+        place();
+        if(dt*1000 > life || y < -60){
+          el.remove();
+          return;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      function onPop(ev){
+        ev.preventDefault();
+        if(state.stage < 2){
+          showToast("Finish stage 1 first 😌");
+          return;
+        }
+        if(state.stage !== 2) return;
+        if(state.s2Pops >= CONFIG.s2Target) return;
+
+        state.s2Pops = Math.min(CONFIG.s2Target, state.s2Pops + 1);
+        addXP(1);
+
+        const text = el.dataset.text || "You’re amazing ✨";
+        showToast("🫧 " + text);
+        beep(740, 0.03);
+        vibrate(12);
+
+        const pf2 = bubblesField.getBoundingClientRect();
+        const cx = (ev.clientX ?? (ev.touches?.[0]?.clientX ?? pf2.left + x));
+        const cy = (ev.clientY ?? (ev.touches?.[0]?.clientY ?? pf2.top + y));
+        popText(bubblesField, "POP ✨", cx - pf2.left, cy - pf2.top);
+
+        el.animate(
+          [{transform:`translate(-50%,-50%) rotate(${rot}) scale(1)`},{transform:`translate(-50%,-50%) rotate(${rot}) scale(1.25)`},{transform:`translate(-50%,-50%) rotate(${rot}) scale(.15)`, opacity:0}],
+          {duration: 230, easing:"ease-out"}
+        );
+        setTimeout(()=> el.remove(), 160);
+
+        updateS2();
+      }
+
+      el.addEventListener("pointerdown", onPop, {passive:false});
+      bubblesField.appendChild(el);
+    }
+    setInterval(spawnBubble, 520);
+    updateS2();
+
+    /* =========================
+       Stage 3: Memory Match
+       ========================= */
+    $("#s3Target").textContent = CONFIG.s3Target;
+    const s3MatchesEl = $("#s3Matches");
+    const s3Bar = $("#s3Bar");
+    const memoryGrid = $("#memoryGrid");
+
+    const PAIRS = [
+      {k:"rose",  emoji:"🌹", word:"Rose"},
+      {k:"kiss",  emoji:"💋", word:"Kiss"},
+      {k:"ring",  emoji:"💍", word:"Ring"},
+      {k:"honey", emoji:"🍯", word:"Honey"}
+    ];
+
+    function shuffle(arr){
+      for(let i=arr.length-1; i>0; i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let firstPick = null;
+    let lockPick = false;
+
+    function buildMemory(){
+      memoryGrid.innerHTML = "";
+      const deck = shuffle([...PAIRS, ...PAIRS].map((p, idx)=>({...p, id: idx + "-" + p.k})));
+      deck.forEach(card=>{
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.dataset.k = card.k;
+        tile.dataset.id = card.id;
+
+        tile.innerHTML = `
+          <div class="front">Tap 💗</div>
+          <div class="back">
+            <div class="emoji">${card.emoji}</div>
+            <div class="word">${card.word}</div>
+          </div>
+        `;
+
+        tile.addEventListener("click", ()=>{
+          if(state.stage < 3){ showToast("Finish Stage 2 first 🫧"); return; }
+          if(state.stage !== 3) return;
+          if(lockPick) return;
+          if(tile.classList.contains("matched") || tile.classList.contains("flipped")) return;
+
+          tile.classList.add("flipped");
+          beep(640,0.03);
+
+          if(!firstPick){
+            firstPick = tile;
+            return;
+          }
+
+          // second pick
+          const second = tile;
+          lockPick = true;
+
+          const match = firstPick.dataset.k === second.dataset.k;
+          if(match){
+            firstPick.classList.add("matched");
+            second.classList.add("matched");
+            addXP(2);
+            state.s3Matches = Math.min(CONFIG.s3Target, state.s3Matches + 1);
+            updateS3();
+            firstPick = null;
+            lockPick = false;
+            vibrate(18);
+          } else {
+            setTimeout(()=>{
+              firstPick.classList.remove("flipped");
+              second.classList.remove("flipped");
+              firstPick = null;
+              lockPick = false;
+            }, 520);
+            vibrate(8);
+          }
+        });
+
+        memoryGrid.appendChild(tile);
+      });
+    }
+
+    function updateS3(){
+      s3MatchesEl.textContent = state.s3Matches;
+      const pct = clamp(state.s3Matches / CONFIG.s3Target, 0, 1);
+      s3Bar.style.width = (pct*100).toFixed(0) + "%";
+      if(pct >= 1 && state.stage < 4){
+        unlock(lock4);
+        onStageComplete(4, "Stage 4 unlocked! Catch Cupid arrows 🏹✨", $("#stage4"));
+      }
+      save();
+    }
+
+    buildMemory();
+    updateS3();
+
+    /* =========================
+       Stage 4: Cupid Dash
+       ========================= */
+    $("#s4Target").textContent = CONFIG.s4Target;
+    const arrowsField = $("#arrowsField");
+    const s4CaughtEl = $("#s4Caught");
+    const s4Bar = $("#s4Bar");
+
+    function updateS4(){
+      s4CaughtEl.textContent = state.s4Caught;
+      const pct = clamp(state.s4Caught / CONFIG.s4Target, 0, 1);
+      s4Bar.style.width = (pct*100).toFixed(0) + "%";
+      if(pct >= 1 && state.stage < 5){
+        unlock(lock5);
+        onStageComplete(5, "Final stage unlocked! Scratch to reveal my question 😭💘", $("#scratchWrap"));
+        arrowsField.querySelectorAll(".target").forEach(n=>n.remove());
+        paintScratchLayer();
+        scratchCanvas.style.pointerEvents = "auto";
+      }
+      save();
+    }
+
+    function spawnArrow(){
+      if(state.stage !== 4 || document.hidden) return;
+      if(arrowsField.querySelectorAll(".target").length >= 6) return;
+      if(state.s4Caught >= CONFIG.s4Target) return;
+
+      const el = document.createElement("div");
+      el.className = "target";
+      el.innerHTML = `<span>🏹</span>`;
+      const pf = arrowsField.getBoundingClientRect();
+
+      const startX = rand(30, pf.width-30);
+      const startY = rand(pf.height*0.62, pf.height-25);
+      const speedX = rand(92, 160) * (Math.random() < 0.5 ? 1 : -1);
+      const speedY = rand(-85, -140);
+      const rot = rand(-18, 18) + "deg";
+      el.style.setProperty("--r", rot);
+
+      let x = startX, y = startY;
+      const born = now();
+      const life = rand(1900, 3100);
+
+      function place(){ el.style.left = x + "px"; el.style.top = y + "px"; }
+      place();
+
+      function tick(t){
+        const dt = (t - born) / 1000;
+        x = startX + speedX*dt;
+        y = startY + speedY*dt + 120*dt*dt;
+        place();
+
+        if(dt*1000 > life || x < -60 || x > pf.width+60 || y > pf.height+80 || y < -80){
+          el.remove();
+          return;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      function onCatch(ev){
+        ev.preventDefault();
+        if(state.stage !== 4) return;
+        if(state.s4Caught >= CONFIG.s4Target) return;
+
+        state.s4Caught = Math.min(CONFIG.s4Target, state.s4Caught + 1);
+        addXP(1);
+
+        const pf2 = arrowsField.getBoundingClientRect();
+        const cx = (ev.clientX ?? (ev.touches?.[0]?.clientX ?? pf2.left + x));
+        const cy = (ev.clientY ?? (ev.touches?.[0]?.clientY ?? pf2.top + y));
+        popText(arrowsField, "+1 🏹", cx - pf2.left, cy - pf2.top);
+
+        el.animate(
+          [{transform:`translate(-50%,-50%) rotate(${rot}) scale(1)`},{transform:`translate(-50%,-50%) rotate(${rot}) scale(1.25)`},{transform:`translate(-50%,-50%) rotate(${rot}) scale(.2)`, opacity:0}],
+          {duration: 230, easing:"ease-out"}
+        );
+        beep(760,0.03);
+        vibrate(12);
+        setTimeout(()=> el.remove(), 160);
+
+        updateS4();
+      }
+
+      el.addEventListener("pointerdown", onCatch, {passive:false});
+      arrowsField.appendChild(el);
+    }
+    setInterval(spawnArrow, 380);
+    updateS4();
+
+    /* =========================
+       Scratch card (Stage 5)
+       ========================= */
+    const scratchWrap = $("#scratchWrap");
+    const scratchCanvas = $("#scratchCanvas");
+    const sc = scratchCanvas.getContext("2d");
+    const qEl = $("#question");
+    const btnRow = $("#btnRow");
+    const yesBtn = $("#yesBtn");
+    const noBtn = $("#noBtn");
+
+    let cw=0, ch=0, dpr=1;
+    let scratching = false;
+
+    function resizeScratch(){
+      const r = scratchWrap.getBoundingClientRect();
+      dpr = window.devicePixelRatio || 1;
+      cw = scratchCanvas.width  = Math.floor(r.width * dpr);
+      ch = scratchCanvas.height = Math.floor(r.height * dpr);
+      scratchCanvas.style.width  = r.width + "px";
+      scratchCanvas.style.height = r.height + "px";
+      paintScratchLayer();
+      // keep no btn within row
+      if(state.scratchRevealed) positionNoButton(0.72, 0.02);
+    }
+    window.addEventListener("resize", resizeScratch, {passive:true});
+
+    function paintScratchLayer(){
+      sc.clearRect(0,0,cw,ch);
+      const g = sc.createLinearGradient(0,0,cw,ch);
+      g.addColorStop(0, "rgba(255,255,255,.66)");
+      g.addColorStop(0.42, "rgba(255,255,255,.24)");
+      g.addColorStop(1, "rgba(0,0,0,.24)");
+      sc.fillStyle = g;
+      sc.fillRect(0,0,cw,ch);
+
+      // glitter
+      for(let i=0;i<1600;i++){
+        sc.globalAlpha = Math.random()*0.12;
+        sc.fillStyle = "white";
+        const x = Math.random()*cw;
+        const y = Math.random()*ch;
+        sc.fillRect(x,y, 1.2*dpr, 1.2*dpr);
+      }
+      sc.globalAlpha = 1;
+
+      sc.save();
+      sc.translate(cw*0.5, ch*0.52);
+      sc.rotate(-0.08);
+      sc.textAlign="center";
+      sc.fillStyle = "rgba(0,0,0,.36)";
+      sc.font = `${Math.floor(36*dpr)}px ${getComputedStyle(document.body).fontFamily}`;
+      sc.fillText("SCRATCH ME ✨", 0, 0);
+      sc.font = `${Math.floor(18*dpr)}px ${getComputedStyle(document.body).fontFamily}`;
+      sc.fillText("Reveal my question…", 0, Math.floor(30*dpr));
+      sc.restore();
+    }
+
+    function scratchAt(clientX, clientY){
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = (clientX - rect.left) * dpr;
+      const y = (clientY - rect.top) * dpr;
+
+      sc.globalCompositeOperation = "destination-out";
+      sc.beginPath();
+      sc.arc(x,y, CONFIG.scratchBrushRadius*dpr, 0, Math.PI*2);
+      sc.fill();
+      sc.globalCompositeOperation = "source-over";
+    }
+
+    function getClearedRatio(){
+      // sample grid (fast enough)
+      const img = sc.getImageData(0,0,cw,ch).data;
+      let cleared = 0;
+      const step = Math.max(12, Math.floor(16*dpr));
+      for(let y=0; y<ch; y+=step){
+        for(let x=0; x<cw; x+=step){
+          const idx = (y*cw + x) * 4 + 3;
+          if(img[idx] < 12) cleared++;
+        }
+      }
+      const total = Math.ceil(ch/step) * Math.ceil(cw/step);
+      return cleared / total;
+    }
+
+    function positionNoButton(x01, y01){
+      const row = btnRow.getBoundingClientRect();
+      const yes = yesBtn.getBoundingClientRect();
+      const nb = noBtn.getBoundingClientRect();
+      const pad = 10;
+
+      const w = nb.width;
+      const h = nb.height;
+
+      let x = clamp(row.width * x01, pad + w/2, row.width - pad - w/2);
+      let y = clamp(row.height * y01, pad, Math.max(pad, row.height - h - pad));
+
+      // avoid overlapping the YES button area
+      const yesLocalLeft = yes.left - row.left;
+      const yesLocalRight = yes.right - row.left;
+      const overlapX = (x + w/2) > yesLocalLeft && (x - w/2) < yesLocalRight;
+      const overlapY = (y + h) > 0 && y < row.height;
+
+      if(overlapX && overlapY){
+        x = clamp(x, yesLocalRight + 18 + w/2, row.width - pad - w/2);
+      }
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "translateX(-50%)";
+    }
+
+    function revealQuestion(){
+      if(state.scratchRevealed) return;
+      state.scratchRevealed = true;
+      qEl.classList.add("revealed");
+      btnRow.classList.add("revealed");
+      setTimeout(()=> scratchCanvas.style.pointerEvents = "none", 250);
+      positionNoButton(0.72, 0.02);
+      showToast("👀 The final question is out…");
+      addXP(2);
+      save();
+      updateSteps();
+      beep(880, 0.06);
+      vibrate(25);
+    }
+
+    function onPointerDown(e){
+      if(state.stage < 5){ showToast("Finish Stages 1–4 first 😭"); return; }
+      scratching = true;
+      scratchAt(e.clientX, e.clientY);
+    }
+    function onPointerMove(e){
+      if(!scratching) return;
+      scratchAt(e.clientX, e.clientY);
+    }
+    function onPointerUp(){
+      if(!scratching) return;
+      scratching = false;
+      if(!state.scratchRevealed){
+        const ratio = getClearedRatio();
+        if(ratio >= CONFIG.scratchRevealThreshold){
+          revealQuestion();
+        }
+      }
+    }
+
+    scratchCanvas.addEventListener("pointerdown", onPointerDown, {passive:false});
+    scratchCanvas.addEventListener("pointermove", onPointerMove, {passive:false});
+    window.addEventListener("pointerup", onPointerUp, {passive:true});
+
+    /* =========================
+       NO button: hard to click (only inside final area)
+       ========================= */
+    let noClicks = 0;
+
+    function dodgeFromPoint(px, py){
+      if(!state.scratchRevealed) return;
+
+      const row = btnRow.getBoundingClientRect();
+      const nb = noBtn.getBoundingClientRect();
+
+      // only dodge if pointer is inside the button row
+      if(px < row.left || px > row.right || py < row.top || py > row.bottom) return;
+
+      const cx = nb.left + nb.width/2;
+      const cy = nb.top + nb.height/2;
+      const dx = cx - px;
+      const dy = cy - py;
+      const dist = Math.hypot(dx, dy);
+
+      if(dist > CONFIG.noRunawayDistance) return;
+
+      const awayX = clamp((cx + (dx/dist) * rand(130, 190)) - row.left, 30, row.width - 30);
+      const awayY = clamp((cy + (dy/dist) * rand(70, 120)) - row.top, 0, Math.max(0, row.height - 56));
+
+      noBtn.style.left = awayX + "px";
+      noBtn.style.top  = awayY + "px";
+
+      noBtn.animate(
+        [{transform:"translateX(-50%) rotate(0deg)"},{transform:`translateX(-50%) rotate(${rand(-10,10)}deg) translateY(-2px)`},{transform:"translateX(-50%) rotate(0deg)"}],
+        {duration: 220, easing:"ease-out"}
+      );
+    }
+
+    btnRow.addEventListener("pointermove", (e)=>dodgeFromPoint(e.clientX, e.clientY), {passive:true});
+
+    const noPopup = $("#noPopup");
+    function openNoPopup(){ noPopup.classList.add("show"); }
+    function closeNoPopup(){ noPopup.classList.remove("show"); }
+
+    $("#noPopupClose").addEventListener("click", closeNoPopup);
+    $("#noPopupOk").addEventListener("click", closeNoPopup);
+    noPopup.addEventListener("click", (e)=>{ if(e.target === noPopup) closeNoPopup(); });
+
+    noBtn.addEventListener("click", ()=>{
+      noClicks++;
+      beep(420,0.04);
+      vibrate(18);
+
+      if(noClicks < CONFIG.noPopupAt){
+        showToast(`NO clicked ${noClicks}/${CONFIG.noPopupAt}… Omowonuola pls 😭`);
+      } else if(noClicks === CONFIG.noPopupAt){
+        openNoPopup();
+      } else {
+        showToast("Okay… we get it 😂 Click YES ✨");
+      }
+    });
+
+    /* =========================
+       YES => confetti + modal + local video (val.mp4)
+       ========================= */
+    const modal = $("#modal");
+    const closeModal = $("#closeModal");
+    const valVideo = $("#valVideo");
+    const valSource = $("#valSource");
+
+    function openModal(){
+      modal.classList.add("show");
+      // set source every time to ensure refresh works
+      valSource.src = CONFIG.videoSrc;
+      try{ valVideo.load(); }catch(e){}
+      // try autoplay (usually requires muted; but user can press play)
+      try{
+        valVideo.muted = true;
+        const p = valVideo.play();
+        if(p && p.catch) p.catch(()=>{});
+      } catch(e){}
+    }
+
+    function closeModalFn(){
+      modal.classList.remove("show");
+      try{ valVideo.pause(); valVideo.currentTime = 0; }catch(e){}
+    }
+
+    yesBtn.addEventListener("click", ()=>{
+      if(!state.scratchRevealed){
+        showToast("Scratch first 😭✨");
+        return;
+      }
+      state.yesDone = true;
+      save();
+
+      launchConfetti();
+      yesBtn.animate(
+        [{transform:"translateY(0) scale(1)"},{transform:"translateY(-2px) scale(1.06)"},{transform:"translateY(0) scale(1)"}],
+        {duration: 280, easing:"ease-out"}
+      );
+      showToast("Yessss 😭💘");
+      beep(920,0.06); vibrate(40);
+      openModal();
+    });
+
+    closeModal.addEventListener("click", closeModalFn);
+    modal.addEventListener("click", (e)=>{ if(e.target === modal) closeModalFn(); });
+    window.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && modal.classList.contains("show")) closeModalFn(); });
+
+    /* =========================
+       Initial unlock + restore UI
+       ========================= */
+    function applyRestore(){
+      // restore stages based on progress
+      if(state.s1Caught >= CONFIG.s1Target){ unlock(lock2); }
+      if(state.s2Pops >= CONFIG.s2Target){ unlock(lock3); }
+      if(state.s3Matches >= CONFIG.s3Target){ unlock(lock4); }
+      if(state.s4Caught >= CONFIG.s4Target){ unlock(lock5); }
+
+      // stage should be highest reached
+      const derivedStage =
+        (state.s4Caught >= CONFIG.s4Target) ? 5 :
+        (state.s3Matches >= CONFIG.s3Target) ? 4 :
+        (state.s2Pops >= CONFIG.s2Target) ? 3 :
+        (state.s1Caught >= CONFIG.s1Target) ? 2 : 1;
+      setStage(Math.max(state.stage, derivedStage));
+
+      // restore progress bars
+      updateS1();
+      updateS2();
+      updateS3();
+      updateS4();
+
+      // restore scratch reveal
+      setTimeout(resizeScratch, 60);
+      if(state.stage >= 5){
+        scratchCanvas.style.pointerEvents = "auto";
+        paintScratchLayer();
+      } else {
+        scratchCanvas.style.pointerEvents = "none";
+      }
+      if(state.scratchRevealed){
+        qEl.classList.add("revealed");
+        btnRow.classList.add("revealed");
+        scratchCanvas.style.pointerEvents = "none";
+        positionNoButton(0.72, 0.02);
+      }
+    }
+
+    applyRestore();
+
+    // Gentle reminders
+    setTimeout(()=>{
+      if(state.stage === 1 && state.s1Caught === 0) showToast("Tap the hearts, Omowonuola 💗");
+    }, 900);
+
+  </script>
+</body>
+</html>
